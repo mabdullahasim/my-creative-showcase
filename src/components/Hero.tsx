@@ -1,78 +1,87 @@
 import { motion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
-import heroPortrait from '@/assets/hero-portrait.jpg';
+import { Github, Linkedin, ArrowDown } from 'lucide-react';
+import { personalInfo } from '@/data/portfolio-data';
 
 export const Hero = () => {
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsl(38_92%_50%/0.1)_0%,_transparent_70%)]" />
+    <section id="home" className="min-h-screen flex items-center justify-center relative pt-24">
+      {/* Subtle background pattern */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,_hsl(220_70%_50%/0.05)_0%,_transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,_hsl(260_70%_55%/0.05)_0%,_transparent_50%)]" />
       
-      <div className="container mx-auto px-6 lg:px-12 pt-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Text Content */}
-          <div className="order-2 lg:order-1">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="section-heading"
-            >
-              Creative Developer & Designer
-            </motion.p>
-            
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6"
-            >
-              Hi, I'm{' '}
-              <span className="text-gradient">John</span>
-              <br />
-              Doe
-            </motion.h1>
-            
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg md:text-xl text-muted-foreground max-w-md mb-10 leading-relaxed"
-            >
-              I craft beautiful digital experiences that blend creativity with technical precision. 
-              Turning complex ideas into elegant solutions.
-            </motion.p>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap gap-4"
-            >
-              <a href="#work" className="btn-primary">
-                View My Work
-              </a>
-              <a href="#contact" className="btn-outline">
-                Get In Touch
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Portrait */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="order-1 lg:order-2 relative"
+      <div className="container mx-auto px-6 lg:px-12">
+        <div className="max-w-3xl mx-auto text-center">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="section-heading"
           >
-            <div className="relative w-full max-w-lg mx-auto">
-              <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-primary/5 rounded-3xl blur-2xl" />
-              <img
-                src={heroPortrait}
-                alt="John Doe - Creative Developer"
-                className="relative w-full aspect-square object-cover rounded-3xl shadow-[var(--shadow-card)]"
-              />
-            </div>
+            Hello, I'm
+          </motion.p>
+          
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
+          >
+            {personalInfo.name.split(' ').map((word, index) => (
+              <span key={word}>
+                {index === 1 ? (
+                  <span className="text-gradient">{word} </span>
+                ) : (
+                  <span>{word} </span>
+                )}
+              </span>
+            ))}
+          </motion.h1>
+          
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-xl md:text-2xl text-muted-foreground mb-4 font-medium"
+          >
+            {personalInfo.tagline}
+          </motion.p>
+          
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed"
+          >
+            {personalInfo.shortBio}
+          </motion.p>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="flex items-center justify-center gap-4"
+          >
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-300"
+              aria-label="GitHub"
+            >
+              <Github size={22} />
+            </a>
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:scale-110 transition-all duration-300"
+              aria-label="LinkedIn"
+            >
+              <Linkedin size={22} />
+            </a>
+            <a href="#contact" className="btn-outline ml-2">
+              Get In Touch
+            </a>
           </motion.div>
         </div>
       </div>
@@ -85,12 +94,12 @@ export const Hero = () => {
         transition={{ duration: 0.6, delay: 1 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
       >
-        <span className="text-sm tracking-wider">Scroll</span>
+        <span className="text-xs tracking-wider">Scroll to explore</span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >
-          <ArrowDown size={20} />
+          <ArrowDown size={18} />
         </motion.div>
       </motion.a>
     </section>
