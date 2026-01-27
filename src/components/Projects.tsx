@@ -46,10 +46,19 @@ export const Projects = () => {
               <h3 className="font-display text-xl font-semibold text-foreground mb-3 pr-12">
                 {project.title}
               </h3>
-              
-              <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                {project.description}
-              </p>
+
+              {/* Description as bullet list */}
+              <ul className="space-y-2 mb-4">
+                {project.description.map((line, idx) => (
+                  <li
+                    key={idx}
+                    className="text-muted-foreground text-sm flex items-start gap-2"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                    {line}
+                  </li>
+                ))}
+              </ul>
 
               {/* Technologies */}
               <div className="flex flex-wrap gap-2 pt-4 border-t border-border">

@@ -5,14 +5,14 @@ export const personalInfo = {
   name: "Muhammad Abdullah Asim",
   tagline: "CS Student & Aspiring Software Developer",
   shortBio: "Backend-focused full-stack developer passionate about building robust APIs and scalable applications.",
-  email: "your.email@example.com",
-  github: "https://github.com/yourusername",
-  linkedin: "https://linkedin.com/in/yourusername",
+  email: "mabdullahasim@hotmail.com",
+  github: "https://github.com/mabdullahasim",
+  linkedin: "https://linkedin.com/in/muhammad-abdullah-asim-0417972a9/",
 };
 
 export const aboutContent = {
-  bio: "I am a Computer Science student at Western University with a strong interest in backend development, APIs, authentication systems, and full-stack projects. I enjoy solving complex problems and building applications that make a real impact.",
-  interests: ["Python", "FastAPI", "React", "SQL", "API Development", "Authentication Systems"],
+  bio: "I am a Computer Science student at Western University with a strong interest in machine learning, backend development, APIs, authentication systems, and full stack projects. I enjoy solving complex, data driven problems and building applications where ML models and backend systems work together to make a real impact.",
+  interests: ["Python", "FastAPI", "React", "SQL", "API Development", "Machine Learning Models"],
 };
 
 export const education = [
@@ -28,59 +28,59 @@ export const relevantCoursework = [
   "Data Structures & Algorithms",
   "Object-Oriented Programming",
   "Database Systems",
-  "Web Development",
-  "Software Engineering",
+  "Machine Learning",
+  "Data Science",
   "Computer Networks",
   // Add more courses as needed
 ];
 
 export const projects = [
   {
-    title: "Project Name 1",
-    description: "A brief description of what this project does and the problem it solves. Explain the key features and functionality.",
-    technologies: ["Python", "FastAPI", "PostgreSQL"],
-    github: "https://github.com/yourusername/project1",
+    title: "Customer Insights Dashboard",
+    description: [
+      "Built RESTful backend services using Python and FastAPI to handle data ingestion, analytics processing, and secure access.",
+      "Designed database schemas and wrote SQL queries for filtering, aggregation and reporting across customer datasets.",
+      "Implemented machine learning features for churn prediction and customer segmentation.",
+      "Analyzed 1,000+ customer records and reduced manual Excel reporting time by 30%.",
+      "Implemented OAuth2 and JWT authentication to secure APIs and user access.",
+      "Implemented frontend components with backend APIs to deliver interactive dashboards."
+    ],
+    technologies: ["Python", "React", "TypeScript", "OAuth2", "AWS", "FastAPI", "TensorFlow", "SQL", "Pandas", "NumPy", "SqlAlchemy"],
+    github: "https://github.com/mabdullahasim/customer-insights-dashboard",
   },
   {
-    title: "Project Name 2",
-    description: "Another project description highlighting the main features, architecture decisions, and impact.",
-    technologies: ["React", "TypeScript", "TailwindCSS"],
-    github: "https://github.com/yourusername/project2",
-  },
-  {
-    title: "Project Name 3",
-    description: "Description of the third project, focusing on technical challenges overcome and technologies used.",
-    technologies: ["Python", "SQL", "REST API"],
-    github: "https://github.com/yourusername/project3",
-  },
-  {
-    title: "Project Name 4",
-    description: "A fourth project showcasing different skills or technologies. Can be a personal or academic project.",
-    technologies: ["JavaScript", "Node.js", "MongoDB"],
-    github: "https://github.com/yourusername/project4",
+    title: "Automated Stock Market Twitter Bot",
+    description: [
+      "Built a Python bot that automated financial updates on Twitter at market open, mid day, and close.",
+      "Applied prompt engineering with the OpenAI API to generate concise, engaging news summaries tailored for Twitter audiences.",
+      "Integrated YFinance APIs and web scraping to track top gainers, losers, and high-volume stocks.",
+      "Deployed on AWS Lambda with EventBridge scheduling, fully automating posting and eliminating manual effort."
+    ],
+    technologies: ["Python", "AWS", "OpenAI API"],
+    github: "https://github.com/mabdullahasim/stock-market-twitter-bo",
   },
 ];
 
 export const experience = [
   {
-    company: "Company Name",
+    company: "Asim Nazir CPA Professional Corporation",
     role: "Software Development Intern",
-    period: "May 2024 – August 2024",
+    period: "May 2025 – August 2025",
     responsibilities: [
-      "Developed and maintained RESTful APIs using Python and FastAPI",
-      "Collaborated with the team to implement new features and fix bugs",
-      "Participated in code reviews and contributed to improving code quality",
-      "Worked with databases and optimized query performance",
+      "Developed and maintained backend services and internal web applications using Python, React, and AWS to support financial reporting and operational workflows.",
+      "Built and Integrated REST APIs for client data synchronization across bookkeeping, payroll, and reconciliation systems, improving efficiency and data accuracy.",
+      "Optimized SQL queries for data entry, validation, and reconciliation of client transactions, ensuring accuracy.",
+      "Assisted in developing a program that reduced manual entry by 35% for recurring transactions.",
     ],
-    technologies: ["Python", "FastAPI", "PostgreSQL", "Git"],
+    technologies: ["Python", "React", "JavaScript", "FastAPI", "PostgreSQL", "Git"],
   },
 ];
 
 export const skills = {
-  languages: ["Python", "JavaScript", "TypeScript", "Java", "SQL", "HTML/CSS"],
-  frameworks: ["FastAPI", "React", "Node.js", "Express", "TailwindCSS"],
-  databases: ["PostgreSQL", "MySQL", "MongoDB", "SQLite"],
-  tools: ["Git", "GitHub", "Docker", "VS Code", "Postman", "Linux"],
+  languages: ["Python", "JavaScript", "TypeScript", "Java", "SQL", "C++"],
+  frameworks: ["stickit-learn","TensorFlow","FastAPI", "React", "Node.js", "NumPy", "Pandas", "SQLAlchemy", "Recharts", "OAuth2"],
+  databases: ["PostgreSQL", "MySQL", "MongoDB",],
+  tools: ["Git", "GitHub", "Docker", "VS Code", "Postman", "AWS", "Azure"],
 };
 
 export const tickerItems = [

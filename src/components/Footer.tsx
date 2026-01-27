@@ -23,7 +23,6 @@ export const Footer = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-muted-foreground text-sm"
           >
-            Built with <span className="text-primary">♥</span> and lots of coffee
           </motion.p>
         </div>
       </div>
