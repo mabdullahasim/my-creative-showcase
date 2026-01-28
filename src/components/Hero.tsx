@@ -4,10 +4,13 @@ import { personalInfo } from '@/data/portfolio-data';
 
 export const Hero = () => {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative pt-24">
+    <section
+      id="home"
+      className="min-h-screen flex items-center justify-center relative pt-24"
+    >
       {/* Subtle background pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,_hsl(220_70%_50%/0.05)_0%,_transparent_50%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,_hsl(260_70%_55%/0.05)_0%,_transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,_hsl(220_70%_50%/0.05)_0%,_transparent_50%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,_hsl(260_70%_55%/0.05)_0%,_transparent_50%)] pointer-events-none" />
       
       <div className="container mx-auto px-6 lg:px-12">
         <div className="max-w-3xl mx-auto text-center">
