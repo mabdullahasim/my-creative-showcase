@@ -57,7 +57,7 @@ export const projects = [
       "Deployed on AWS Lambda with EventBridge scheduling, fully automating posting and eliminating manual effort."
     ],
     technologies: ["Python", "AWS", "OpenAI API"],
-    github: "https://github.com/mabdullahasim/stock-market-twitter-bo",
+    github: "https://github.com/mabdullahasim/stock-market-twitter-bot",
   },
 ];
 
