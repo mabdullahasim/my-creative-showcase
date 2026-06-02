@@ -37,42 +37,54 @@ export const relevantCoursework = [
 export const projects = [
   {
     title: "Customer Insights Dashboard",
+    period: "August 2025 – October 2025",
     description: [
-      "Built RESTful backend services using Python and FastAPI to handle data ingestion, analytics processing, and secure access.",
-      "Designed database schemas and wrote SQL queries for filtering, aggregation and reporting across customer datasets.",
-      "Implemented machine learning features for churn prediction and customer segmentation.",
-      "Analyzed 1,000+ customer records and reduced manual Excel reporting time by 30%.",
-      "Implemented OAuth2 and JWT authentication to secure APIs and user access.",
-      "Implemented frontend components with backend APIs to deliver interactive dashboards."
+      "Built RESTful backend services using Python and FastAPI to handle data ingestion, transform and serve customer data for analytics and reporting.",
+      "Designed relational database schemas and wrote SQL queries for filtering, aggregation and reporting across large customer datasets (1000+ records).",
+      "Developed and trained ML models with Scikit-Learn for churn prediction and customer segmentation including feature engineering and basic hyperparameter tuning.",
+      "Implemented sentiment analysis on customer reviews to quantify satisfaction and surface at risk segments, integrating sentiment scores into dashboards and reports.",
+      "Secured APIs with OAuth2 and JWT and integrated backend endpoints with a React dashboard for interactive exploration of model outputs.",
     ],
-    technologies: ["Python", "React", "TypeScript", "OAuth2", "AWS", "FastAPI", "TensorFlow", "SQL", "Pandas", "NumPy", "SqlAlchemy"],
+    technologies: ["React", "TypeScript", "Python", "FastAPI", "SQL", "AWS"],
     github: "https://github.com/mabdullahasim/customer-insights-dashboard",
   },
   {
-    title: "Automated Stock Market Twitter Bot",
+    title: "Stock Market Twitter Bot",
+    period: "August 2025 – September 2025",
     description: [
-      "Built a Python bot that automated financial updates on Twitter at market open, mid day, and close.",
-      "Applied prompt engineering with the OpenAI API to generate concise, engaging news summaries tailored for Twitter audiences.",
-      "Integrated YFinance APIs and web scraping to track top gainers, losers, and high-volume stocks.",
-      "Deployed on AWS Lambda with EventBridge scheduling, fully automating posting and eliminating manual effort."
+      "Built and automated stock market insights bot that posts updates at market open, mid day and close.",
+      "Designed an end to end data pipeline that fetches real time market data using yfinance and web scraping, then aggregates and filters it for reporting.",
+      "Used the OpenAI API to generate concise, human-readable summaries of market movements, using prompt engineering to control tone, length and focus.",
+      "Deployed the bot on AWS Lambda with EventBridge scheduling and Twitter integration via Tweepy.",
     ],
-    technologies: ["Python", "AWS", "OpenAI API"],
+    technologies: ["Python", "EventBridge", "OpenAI API", "Tweepy"],
     github: "https://github.com/mabdullahasim/stock-market-twitter-bot",
+  },
+  {
+    title: "Task Management System",
+    period: "January 2026 – Present",
+    description: [
+      "Designed and implemented a CLI-based task management system in C++ using OOP principles.",
+      "Architected multi-entry relational structure (Projects to Tasks to Users) with status tracking, priority filtering and assignment logic.",
+    ],
+    technologies: ["C++"],
+    github: "https://github.com/mabdullahasim/Task-Management-System",
   },
 ];
 
 export const experience = [
   {
     company: "Asim Nazir CPA Professional Corporation",
-    role: "Software Development Intern",
+    role: "AI Agent Developer",
     period: "May 2025 – August 2025",
+    location: "Mississauga, ON",
     responsibilities: [
-      "Developed and maintained backend services and internal web applications using Python, React, and AWS to support financial reporting and operational workflows.",
-      "Built and Integrated REST APIs for client data synchronization across bookkeeping, payroll, and reconciliation systems, improving efficiency and data accuracy.",
-      "Optimized SQL queries for data entry, validation, and reconciliation of client transactions, ensuring accuracy.",
-      "Assisted in developing a program that reduced manual entry by 35% for recurring transactions.",
+      "Developed and deployed AI-assisted automation agents using Python and AWS to support financial reporting and workflows.",
+      "Built and integrated REST APIs for client data synchronization across bookkeeping, payroll, and reconciliation systems, improving efficiency and data accuracy.",
+      "Optimized SQL pipelines for data ingestion, validation, and reconciliation to support AI-driven reporting workflows.",
+      "Built an intelligent automation agent that reduced manual data entry by 35% for recurring transactions.",
     ],
-    technologies: ["Python", "React", "JavaScript", "FastAPI", "PostgreSQL", "Git"],
+    technologies: ["Python", "OpenAI API", "AWS Lambda", "SQL", "FastAPI"],
   },
 ];
 
