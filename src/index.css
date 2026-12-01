@@ -1,64 +1,63 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
-
-/* Portfolio Design System - Light Minimal Theme */
+/*
+  Dark palette built on the fraud agent's signal colours.
+  night #0D151E, panel #131D28, raised #182433, rule #243243,
+  text #E4EAF0, muted #8B99A8, link blue #7DB3FF,
+  alert #F2675A, review #E8AE4A, approve #4FBF8F.
+*/
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 220 15% 15%;
+    --background: 211 39% 8%;
+    --foreground: 210 30% 92%;
 
-    --card: 0 0% 99%;
-    --card-foreground: 220 15% 15%;
+    --card: 211 35% 12%;
+    --card-foreground: 210 30% 92%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 15%;
+    --popover: 211 35% 12%;
+    --popover-foreground: 210 30% 92%;
 
-    --primary: 220 70% 50%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 215 100% 75%;
+    --primary-foreground: 211 39% 8%;
 
-    --secondary: 220 15% 96%;
-    --secondary-foreground: 220 15% 25%;
+    --secondary: 213 36% 15%;
+    --secondary-foreground: 210 30% 92%;
 
-    --muted: 220 15% 94%;
-    --muted-foreground: 220 10% 45%;
+    --muted: 213 36% 15%;
+    --muted-foreground: 211 13% 60%;
 
-    --accent: 220 70% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 215 100% 75%;
+    --accent-foreground: 211 39% 8%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 5 85% 65%;
+    --destructive-foreground: 211 39% 8%;
 
-    --border: 220 15% 90%;
-    --input: 220 15% 90%;
-    --ring: 220 70% 50%;
+    --border: 213 30% 20%;
+    --input: 213 30% 20%;
+    --ring: 215 100% 75%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    /* Custom tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(220 70% 50%), hsl(260 70% 55%));
-    --gradient-subtle: linear-gradient(180deg, hsl(220 15% 98%), hsl(220 15% 100%));
-    --shadow-soft: 0 4px 20px -4px hsl(220 15% 15% / 0.08);
-    --shadow-card: 0 8px 30px -8px hsl(220 15% 15% / 0.1);
-    --shadow-hover: 0 12px 40px -12px hsl(220 70% 50% / 0.15);
-    
-    /* Typography */
-    --font-display: 'Poppins', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --alert: 5 85% 65%;
+    --alert-tint: 5 60% 16%;
+    --review: 38 78% 60%;
+    --approve: 154 46% 53%;
+    --raised: 213 36% 15%;
 
-    /* Sidebar tokens */
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 220 15% 15%;
-    --sidebar-primary: 220 70% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 96%;
-    --sidebar-accent-foreground: 220 15% 25%;
-    --sidebar-border: 220 15% 90%;
-    --sidebar-ring: 220 70% 50%;
+    --sidebar-background: 211 35% 12%;
+    --sidebar-foreground: 210 30% 92%;
+    --sidebar-primary: 215 100% 75%;
+    --sidebar-primary-foreground: 211 39% 8%;
+    --sidebar-accent: 213 36% 15%;
+    --sidebar-accent-foreground: 210 30% 92%;
+    --sidebar-border: 213 30% 20%;
+    --sidebar-ring: 215 100% 75%;
+
+    color-scheme: dark;
   }
 
   * {
@@ -67,85 +66,120 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: var(--font-body);
+    font-family: "Schibsted Grotesk", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
+  .page {
+    @apply mx-auto w-full max-w-[1120px] px-6 md:px-10;
   }
 
-  .nav-link {
-    @apply relative text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium;
+  .section {
+    @apply border-t border-border py-16 md:py-24;
   }
 
-  .nav-link::after {
-    @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 rounded-full;
-    content: '';
+  .section-grid {
+    @apply grid gap-8 md:grid-cols-[200px_1fr] md:gap-12;
   }
 
-  .nav-link:hover::after,
-  .nav-link.active::after {
-    @apply w-full;
+  .section-title {
+    @apply text-2xl font-bold md:text-[1.75rem] md:leading-tight;
   }
 
-  .section-heading {
-    @apply text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-3;
+  .text-link {
+    @apply font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary;
   }
 
-  .card-hover {
-    @apply transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-1;
+  .tech-list {
+    @apply text-[0.9375rem] text-muted-foreground;
   }
 
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-medium rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[var(--shadow-hover)];
+  .num {
+    font-variant-numeric: tabular-nums;
   }
 
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-primary text-primary font-medium rounded-full transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-feature-settings: "calt" 0;
   }
 
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-muted-foreground font-medium rounded-lg transition-all duration-300 hover:bg-secondary hover:text-foreground;
+  /* Faint measurement grid behind the hero, fading out toward the edges. */
+  .hero-grid {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.55) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, black 20%, transparent 75%);
   }
+}
 
-  .skill-chip {
-    @apply px-4 py-2 bg-secondary text-secondary-foreground rounded-full text-sm font-medium transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-105;
+@keyframes trace-line {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-  .project-card {
-    @apply p-6 bg-card rounded-2xl border border-border card-hover;
-  }
+.trace-line {
+  animation: trace-line 320ms ease-out both;
+}
 
-  .tech-tag {
-    @apply px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium;
+@keyframes caret {
+  50% {
+    opacity: 0;
   }
+}
 
-  /* Ticker animation */
-  @keyframes ticker {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
-  .ticker-animate {
-    animation: ticker 30s linear infinite;
-  }
-
-  .ticker-animate:hover {
-    animation-play-state: paused;
-  }
+.caret {
+  animation: caret 1s steps(1) infinite;
 }
