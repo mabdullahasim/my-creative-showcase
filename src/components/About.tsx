@@ -1,56 +1,42 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { aboutContent } from '@/data/portfolio-data';
+import { aboutContent, education, relevantCoursework, skills } from "@/data/portfolio-data";
 
 export const About = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section id="about" className="py-24 relative">
-      <div className="container mx-auto px-6 lg:px-12">
-        <div className="max-w-3xl mx-auto">
-          <motion.div
-            ref={ref}
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <p className="section-heading">About Me</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
-              A bit about <span className="text-gradient">who I am</span>
-            </h2>
-          </motion.div>
+    <section id="about" className="section">
+      <div className="page section-grid">
+        <h2 className="section-title">About</h2>
+        <div className="space-y-12">
+          <p className="max-w-[42rem] text-lg leading-relaxed">{aboutContent.bio}</p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="bg-card rounded-2xl border border-border p-8 md:p-10"
-          >
-            <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              {aboutContent.bio}
-            </p>
-            
-            <div className="pt-6 border-t border-border">
-              <p className="text-sm font-medium text-foreground mb-4">Technologies I enjoy working with:</p>
-              <div className="flex flex-wrap gap-2">
-                {aboutContent.interests.map((interest, index) => (
-                  <motion.span
-                    key={interest}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ duration: 0.3, delay: 0.2 + index * 0.05 }}
-                    className="skill-chip"
-                  >
-                    {interest}
-                  </motion.span>
-                ))}
+          <div>
+            <h3 className="mb-4 text-lg font-bold">Education</h3>
+            {education.map((e) => (
+              <div key={e.institution}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <p className="font-semibold">{e.institution}</p>
+                  <p className="text-[0.9375rem] text-muted-foreground">{e.period}</p>
+                </div>
+                <p className="text-muted-foreground">
+                  {e.degree}, {e.location}
+                </p>
               </div>
-            </div>
-          </motion.div>
+            ))}
+            <p className="mt-4 max-w-[42rem] text-muted-foreground">
+              Relevant coursework: {relevantCoursework.join(", ")}.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="mb-4 text-lg font-bold">Skills</h3>
+            <dl className="divide-y divide-border border-y border-border">
+              {Object.entries(skills).map(([group, items]) => (
+                <div key={group} className="grid gap-1 py-3 sm:grid-cols-[200px_1fr] sm:gap-6">
+                  <dt className="font-semibold">{group}</dt>
+                  <dd className="text-muted-foreground">{items.join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </section>

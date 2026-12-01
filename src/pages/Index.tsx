@@ -1,29 +1,29 @@
-import { Navbar } from '@/components/Navbar';
-import { TickerBar } from '@/components/TickerBar';
-import { Hero } from '@/components/Hero';
-import { About } from '@/components/About';
-import { Education } from '@/components/Education';
-import { Projects } from '@/components/Projects';
-import { Experience } from '@/components/Experience';
-import { Skills } from '@/components/Skills';
-import { Contact } from '@/components/Contact';
-import { Footer } from '@/components/Footer';
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+import { Projects } from "@/components/Projects";
+import { Experience } from "@/components/Experience";
+import { About } from "@/components/About";
+import { Contact } from "@/components/Contact";
+import { Footer } from "@/components/Footer";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-card focus:px-4 focus:py-2"
+      >
+        Skip to work
+      </a>
       <Navbar />
-      <TickerBar />
-      <div className="pt-8"> {/* Extra padding for ticker */}
+      <main>
         <Hero />
-        <About />
-        <Education />
         <Projects />
         <Experience />
-        <Skills />
+        <About />
         <Contact />
-        <Footer />
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 };

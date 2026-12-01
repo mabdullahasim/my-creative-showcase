@@ -1,110 +1,168 @@
-import { motion } from 'framer-motion';
-import { Github, Linkedin, ArrowDown } from 'lucide-react';
-import { personalInfo } from '@/data/portfolio-data';
+import { useEffect, useState } from "react";
+import { Github, Linkedin, RotateCcw } from "lucide-react";
+import { featuredDecision as d, personalInfo } from "@/data/portfolio-data";
 
-export const Hero = () => {
+const STEP_MS = 650;
+const totalSteps = d.trace.length + 1; // each tool call, then the decision
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const AgentReplay = () => {
+  const [step, setStep] = useState(() => (prefersReducedMotion() ? totalSteps : 0));
+  const [run, setRun] = useState(0);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) {
+      setStep(totalSteps);
+      return;
+    }
+    setStep(0);
+    const timers = Array.from({ length: totalSteps }, (_, i) =>
+      window.setTimeout(() => setStep(i + 1), 500 + i * STEP_MS),
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [run]);
+
+  const done = step >= totalSteps;
+
   return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center justify-center relative pt-24"
-    >
-      {/* Subtle background pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,_hsl(220_70%_50%/0.05)_0%,_transparent_50%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,_hsl(260_70%_55%/0.05)_0%,_transparent_50%)] pointer-events-none" />
-      
-      <div className="container mx-auto px-6 lg:px-12">
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="section-heading"
+    <figure className="relative">
+      <div
+        className="pointer-events-none absolute -inset-10 -z-10 rounded-full opacity-60 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(closest-side, hsl(var(--alert) / 0.22), transparent 70%), radial-gradient(closest-side at 80% 20%, hsl(var(--primary) / 0.18), transparent 70%)",
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]">
+        <div className="flex items-center justify-between border-b border-border px-5 py-3">
+          <p className="text-[0.9375rem] font-medium">
+            Fraud agent{" "}
+            <span className="font-normal text-muted-foreground">
+              {done ? "finished its review" : (
+                <>
+                  is reviewing<span className="caret">_</span>
+                </>
+              )}
+            </span>
+          </p>
+          <button
+            type="button"
+            onClick={() => setRun((r) => r + 1)}
+            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[0.875rem] text-muted-foreground transition-colors hover:bg-raised hover:text-foreground disabled:opacity-40"
+            disabled={!done}
           >
-            Hello, I'm
-          </motion.p>
-          
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
-          >
-            {personalInfo.name.split(' ').map((word, index) => (
-              <span key={word}>
-                {index === 1 ? (
-                  <span className="text-gradient">{word} </span>
-                ) : (
-                  <span>{word} </span>
-                )}
-              </span>
+            <RotateCcw size={14} aria-hidden="true" /> Replay
+          </button>
+        </div>
+
+        <div className="px-5 pb-5 pt-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <p className="font-medium">{d.merchant}</p>
+            <p className="text-[0.9375rem] text-muted-foreground">
+              {d.when}, {d.category}
+            </p>
+          </div>
+          <p className="num text-[2rem] font-extrabold leading-tight">{d.amount}</p>
+
+          <ol className="mono mt-4 space-y-2 rounded-lg bg-background/70 p-4 text-[0.8125rem] leading-relaxed" aria-label="Agent tool calls">
+            {d.trace.map((t, i) => (
+              <li
+                key={`${run}-${t.tool}`}
+                className={step > i ? "trace-line" : "invisible"}
+                aria-hidden={step > i ? undefined : true}
+              >
+                <span className="text-primary">{t.tool}</span>
+                <span className="text-muted-foreground">()</span>
+                <span className="block pl-4 text-foreground/80">{t.result}</span>
+              </li>
             ))}
-          </motion.h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl md:text-2xl text-muted-foreground mb-4 font-medium"
-          >
-            {personalInfo.tagline}
-          </motion.p>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed"
-          >
-            {personalInfo.shortBio}
-          </motion.p>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex items-center justify-center gap-4"
-          >
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-300"
-              aria-label="GitHub"
+          </ol>
+
+          <div aria-live="polite">
+            <div
+              key={`verdict-${run}`}
+              className={`mt-4 rounded-lg border border-alert/40 bg-alert-tint p-4 shadow-[0_0_40px_-12px_hsl(var(--alert)/0.6)] ${
+                done ? "trace-line" : "invisible"
+              }`}
+              aria-hidden={done ? undefined : true}
             >
-              <Github size={22} />
-            </a>
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:scale-110 transition-all duration-300"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={22} />
-            </a>
-            <a href="#contact" className="btn-outline ml-2">
-              Get In Touch
-            </a>
-          </motion.div>
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="text-[1.5rem] font-extrabold leading-none text-alert">{d.action}</p>
+                <p className="text-[0.9375rem] font-medium text-alert">{d.risk}</p>
+              </div>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-foreground/90">{d.reason}</p>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-      >
-        <span className="text-xs tracking-wider">Scroll to explore</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        >
-          <ArrowDown size={18} />
-        </motion.div>
-      </motion.a>
+      <figcaption className="mt-3 text-[0.9375rem] text-muted-foreground">
+        A replay of a real review by my{" "}
+        <a href="#work" className="text-link">
+          Fraud Detection Agent
+        </a>
+        , using the tool results it actually received.
+      </figcaption>
+    </figure>
+  );
+};
+
+export const Hero = () => {
+  return (
+    <section id="top" className="relative overflow-hidden">
+      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="page relative pb-20 pt-28 md:pb-28 md:pt-36">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+          <div>
+            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-[0.875rem] text-muted-foreground">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-approve opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-approve" />
+              </span>
+              {personalInfo.status}
+            </p>
+
+            <h1 className="text-[2.5rem] font-extrabold leading-[1.04] md:text-[3.75rem]">
+              {personalInfo.headline}
+            </h1>
+
+            <p className="mt-6 max-w-[34rem] text-lg text-muted-foreground">
+              I'm {personalInfo.name}, a {personalInfo.role}. {personalInfo.shortBio}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#work"
+                className="inline-flex items-center rounded-md bg-primary px-5 py-3 font-semibold text-primary-foreground shadow-[0_0_32px_-8px_hsl(var(--primary)/0.7)] transition-transform hover:-translate-y-0.5"
+              >
+                See my work
+              </a>
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-3 font-medium transition-colors hover:border-foreground/40"
+              >
+                <Github size={18} aria-hidden="true" /> GitHub
+              </a>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-3 font-medium transition-colors hover:border-foreground/40"
+              >
+                <Linkedin size={18} aria-hidden="true" /> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <AgentReplay />
+        </div>
+      </div>
     </section>
   );
 };
